@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LYRAMINECRAFT</title>
+  <!-- Google Fonts: необычные шрифты -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Monoton&family=Nosifer&display=swap" rel="stylesheet">
+  <style>
+    /* Базовые цвета и пиксельный/майнкрафт-стиль */
+    :root{
+      --bg:#0d1418;
+      --panel:#0f2a18;
+      --accent:#78c75a;
+      --text:#eaf6e9;
+    }
+    html,body{height:100%;margin:0;font-family: 'Nosifer', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:var(--text);}
+
+    /* Повторяющийся прозрачный паттерн "42" по всему сайту */
+    .watermark{
+      position:fixed;left:0;top:0;right:0;bottom:0;z-index:0;pointer-events:none;opacity:0.12;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><text x='0' y='110' font-size='110' fill='%23000' opacity='0.12' font-family='Press%20Start%202P'>42</text></svg>");
+      background-repeat: repeat; background-size:160px 160px; mix-blend-mode:screen;
+    }
+
+    /* Центрирование контента */
+    .wrap{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;padding:40px;box-sizing:border-box}
+
+    .card{
+      width:min(980px,94%);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05));border:6px solid rgba(0,0,0,0.6);box-shadow: 0 20px 0 rgba(0,0,0,0.5);padding:40px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:24px;backdrop-filter: blur(2px);
+    }
+
+    /* Блок заголовка в стиле майнкрафт — крупный и пиксельный */
+    .title{font-family: 'Press Start 2P', monospace;font-size:62px;letter-spacing:4px;color:var(--accent);text-shadow: 4px 4px 0 #000, -2px -2px 0 rgba(255,255,255,0.04);margin:0;line-height:0.9;text-align:center}
+
+    .subtitle{font-family: 'Monoton', cursive;font-size:22px;margin:0;color:#dfeee0;opacity:0.95;text-shadow:2px 2px 0 rgba(0,0,0,0.6);}
+
+    /* Фотография квадратом */
+    .avatar{
+      width:256px;height:256px;border:8px solid rgba(0,0,0,0.6);box-shadow: 0 12px 0 rgba(0,0,0,0.5);background:linear-gradient(180deg,#1b5a37,#163f2a);overflow:hidden;border-radius:8px;display:block;object-fit:cover;
+    }
+
+    .caption{font-family: 'Press Start 2P', monospace;margin-top:6px;font-size:14px;color:var(--text);}
+
+    a.twitch{display:inline-block;margin-top:6px;text-decoration:none;padding:10px 16px;border-radius:8px;background:linear-gradient(180deg,#9147ff,#6e2bd8);color:#fff;font-family: 'Press Start 2P', monospace;font-size:12px;box-shadow: 0 6px 0 rgba(0,0,0,0.4);}
+
+    /* Блочные пиксельные декоративные элементы */
+    .blocks{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+    .block{width:26px;height:26px;background:linear-gradient(180deg,#7fbf6a,#4c8b45);border:2px solid rgba(0,0,0,0.6);box-shadow: inset 0 -6px 0 rgba(0,0,0,0.2);}
+
+    /* Responsive */
+    @media (max-width:520px){
+      .title{font-size:26px}
+      .subtitle{font-size:14px}
+      .avatar{width:160px;height:160px}
+    }
+
+    /* Небольшой «пиксельный» курсор и эффекты при наведении */
+    .card:hover .title{transform:translateY(-4px);transition:transform .18s ease}
+
+  </style>
+</head>
+<body>
+  <div class="watermark" aria-hidden="true"></div>
+  <div class="wrap">
+    <main class="card" role="main">
+      <h1 class="title">LYRAMINECRAFT</h1>
+      <div class="subtitle">Прошмандовки сервера</div>
+
+      <!-- Квадратная фотография: замените src на ваш файл или URL аватарки -->
+      <img class="avatar" src="photo.jpg" alt="Фотография Flazliks">
+
+      <div class="caption">Flazliks</div>
+      <a class="twitch" href="https://www.twitch.tv/flazliks" target="_blank" rel="noopener noreferrer">https://www.twitch.tv/flazliks</a>
+
+      <!-- Декоративные блоки внизу чтобы добавить майнкрафт-атмосферы -->
+      <div class="blocks" aria-hidden="true">
+        <div class="block"></div><div class="block"></div><div class="block"></div><div class="block"></div>
+        <div class="block"></div><div class="block"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Подсказка: чтобы фото было квадратным и выглядело аккуратно, замените photo.jpg на URL изображения или локальный файл. -->
+</body>
+</html>
