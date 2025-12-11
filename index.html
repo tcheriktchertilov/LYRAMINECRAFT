@@ -18,9 +18,19 @@
 
     /* Повторяющийся прозрачный паттерн "42" по всему сайту */
     .watermark{
-      position:fixed;left:0;top:0;right:0;bottom:0;z-index:0;pointer-events:none;opacity:0.12;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><text x='0' y='110' font-size='110' fill='%23000' opacity='0.12' font-family='Press%20Start%202P'>42</text></svg>");
-      background-repeat: repeat; background-size:160px 160px; mix-blend-mode:screen;
+      position:fixed;left:0;top:0;right:0;bottom:0;z-index:0;pointer-events:none;
+      font-family: 'Press Start 2P', monospace;
+      font-size:80px;
+      color:#ffffff10;
+      line-height:1.2;
+      display:flex;
+      flex-wrap:wrap;
+      align-content:flex-start;
+      padding:20px;
+    }
+    .watermark::before{
+      content:"42 \A 42 \A 42 \A 42 \A 42 \A 42 ";
+      white-space:pre;
     }
 
     /* Центрирование контента */
